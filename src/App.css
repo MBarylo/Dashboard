@@ -1,0 +1,66 @@
+.App {
+  display: block;
+  flex-direction: row;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #ff9800;
+}
+
+.clock {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #ff9800;
+}
+
+/* === БАЗОВА КАРТКА ДЛЯ ВСІХ ДОДАТКІВ === */
+.appCard {
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  max-width: 900px;
+  width: 100%;
+  transition: all 0.5s ease;
+}
+
+/* Заголовки */
+.appCard .title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+/* Кнопки */
+.appCard button {
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+.appCard button:hover {
+  transform: translateY(-2px);
+}
+
+/* === СПЕЦИФІКА ДЛЯ КОЖНОГО ДОДАТКУ === */
+
+/* 🌤️ Погода */
+.appCard.weather {
+  background: linear-gradient(135deg, #e0f7fa, #ffffff);
+  color: #222;
+}
+.dark .appCard.weather {
+  background: linear-gradient(135deg, #1e1e2f, #121212);
+  color: #f5f5f5;
+}
+
+/* ✅ Тудушка */
+.appCard.todo {
+  background: #f9fafb;
+  color: #111;
+}
+.dark .appCard.todo {
+  background: #111827;
+  color: #f9fafb;
+}

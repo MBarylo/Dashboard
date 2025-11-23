@@ -1,0 +1,383 @@
+.title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.todoWrapper {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: background 0.3s, color 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+/* === ФОРМА === */
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 5px;
+
+  /* робимо блок */
+  max-width: 700px;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s, color 0.3s;
+}
+
+.form > * {
+  flex: 1 1 auto;
+  min-width: 160px; /* щоб не ставали занадто вузькими */
+  max-width: 220px; /* щоб не розтягувались занадто сильно */
+}
+
+.input {
+  padding: 10px 0 10px 10px;
+  border-radius: 8px;
+  border: 1px solid;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.3s, background 0.3s, color 0.3s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #ff9800;
+}
+
+.select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid;
+  font-size: 0.95rem;
+  transition: border-color 0.3s, background 0.3s, color 0.3s;
+}
+
+.select:focus {
+  outline: none;
+  border-color: #ff9800;
+}
+
+.addButton {
+  background: #ff9800;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+  color: #fff;
+}
+
+.addButton:hover {
+  background: #e68900;
+}
+
+/* === СПИСОК ЗАДАЧ === */
+.list {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.3s, color 0.3s;
+}
+
+.item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+}
+
+.viewRow {
+  display: flex;
+  justify-content: space-between; /* текст зліва, кнопки справа */
+  align-items: center;
+  width: 100%;
+  gap: 15px;
+}
+
+.text {
+  cursor: pointer;
+  transition: color 0.3s;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.text:hover {
+  color: #ff9800;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+/* === МЕТА === */
+.meta {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.meta span {
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* === КНОПКИ === */
+.buttonGroup {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.editButton,
+.deleteButton,
+.saveButton,
+.cancelButton {
+  border: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #fff;
+  font-size: 0.9rem;
+  transition: background 0.3s;
+}
+
+.editButton {
+  background: #3498db;
+}
+.editButton:hover {
+  background: #2980b9;
+}
+
+.deleteButton {
+  background: #e74c3c;
+}
+.deleteButton:hover {
+  background: #c0392b;
+}
+
+.saveButton {
+  background: #2ecc71;
+}
+.saveButton:hover {
+  background: #27ae60;
+}
+
+.cancelButton {
+  background: #95a5a6;
+}
+.cancelButton:hover {
+  background: #7f8c8d;
+}
+
+.editRow {
+  display: flex;
+  flex-direction: column; /* елементи розташовуються зверху вниз */
+  gap: 8px;
+  width: 100%;
+}
+
+.editRow .input {
+  width: 100%;
+  box-sizing: border-box;
+  word-break: break-word; /* дозволяє переносити довгі слова */
+  overflow-wrap: anywhere; /* ще одна гарантія для довгих слів */
+}
+
+.editRow .buttonGroup {
+  display: flex;
+  justify-content: flex-end; /* кнопки праворуч */
+  gap: 6px;
+}
+
+/* === СОРТУВАННЯ === */
+.sortMenu {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+  transition: background 0.3s, color 0.3s;
+}
+.sortMenu h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* === СТАТИСТИКА === */
+.stats {
+  width: 90%; /* займає всю ширину контейнера */
+  max-width: none; /* прибираємо обмеження */
+  margin: 20px 0; /* відступи зверху/знизу, а не по боках */
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s, color 0.3s;
+}
+
+.progressWrapper {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progressBar {
+  flex: 1;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff9800, #e68900);
+  transition: width 0.3s ease;
+}
+
+.progressText {
+  font-weight: bold;
+  min-width: 40px;
+  text-align: right;
+  color: #ff9800;
+}
+
+/* === СВІТЛА ТЕМА === */
+
+.light .input,
+.light .select {
+  background: #fff;
+  border: 1px solid #d1d5db;
+  color: #111827;
+}
+
+.light .item {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+}
+
+.light .meta span {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.light .sortMenu,
+.light .stats {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.light .progressBar {
+  background: #e5e7eb;
+}
+
+/* === ТЕМНА ТЕМА === */
+
+.dark .input,
+.dark .select {
+  background: #1f2937;
+  border: 1px solid #374151;
+  color: #f9fafb;
+}
+
+.dark .item {
+  background: #1e1e1e;
+  border: 1px solid #374151;
+}
+
+.dark .meta span {
+  background: #333;
+  color: #f5f5f5;
+}
+
+.dark .sortMenu,
+.dark .stats {
+  background: #1c1c1c;
+  color: #f5f5f5;
+}
+
+.dark .progressBar {
+  background: #333;
+}
+
+/* === АДАПТИВНІСТЬ === */
+@media (max-width: 700px) {
+  .viewRow {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 8px;
+  }
+  .input,
+  .select {
+    width: 100%;
+    max-width: 100%;
+    flex: 2 1 3px;
+  }
+  .form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form > * {
+    width: 100%; /* кожен елемент на всю ширину */
+    max-width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .addButton {
+    width: 100%; /* кнопка теж на всю ширину */
+  }
+
+  .sortMenu {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .progressWrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .progressBar {
+    width: 100%; /* забезпечує ширину прогрес-бару на вузьких екранах */
+    flex: none; /* вимикаємо flex */
+  }
+
+  .progressFill {
+    width: 0%; /* ця ширина буде керуватися JS, залишаємо без змін */
+  }
+
+  .progressText {
+    text-align: right;
+    margin-top: 5px; /* відступ, щоб текст був під баром */
+  }
+}

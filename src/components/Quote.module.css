@@ -1,0 +1,194 @@
+.wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: inherit;
+  padding: 20px;
+  text-align: center;
+  transition: background 0.3s, color 0.3s;
+  border-radius: 12px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+  /* ГОЛОВНЕ: прибрати max-width і margin-auto */
+  height: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Для світлої теми */
+:global(body.light) .quote {
+  background: #ffffff;
+  color: #222;
+}
+
+/* Для темної теми */
+:global(body.dark) .quote {
+  background: #1c1c1c;
+  color: #f5f5f5;
+}
+
+.wrapper {
+  margin: 0 auto;
+  height: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Тема */
+.light {
+  --card-bg: #ffffff;
+  --text-color: #222;
+}
+
+.dark {
+  --card-bg: #1e1e1e;
+  --text-color: #f5f5f5;
+}
+
+/* Заголовок */
+.title {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+  color: #ff9800;
+}
+
+/* Цитата */
+.quoteCard {
+  width: 100%;
+  padding: 5px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  transition: box-shadow 0.3s ease;
+}
+
+.quote {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.author {
+  font-size: 0.95rem;
+  color: #ff9800;
+  font-weight: bold;
+}
+
+/* Кнопка "New Quote" */
+.button {
+  background: #ff9800;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 12px;
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+
+.button:hover {
+  background: #e68900;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+/* Блок поширення */
+.shareButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* Кнопки соцмереж */
+.twitter,
+.facebook,
+.copy {
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background 0.3s ease;
+}
+
+/* Twitter */
+.twitter {
+  background: #1da1f2;
+}
+.twitter:hover {
+  background: #0d8ddb;
+}
+
+/* Facebook */
+.facebook {
+  background: #1877f2;
+}
+.facebook:hover {
+  background: #125ecb;
+}
+
+/* Copy */
+.copy {
+  background: #10b981;
+}
+.copy:hover {
+  background: #0d9d6f;
+}
+
+/* Повідомлення "Copied!" */
+.copied {
+  margin-top: 8px;
+  color: #10b981;
+  font-weight: bold;
+  animation: fadeInOut 2s ease-in-out forwards;
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Адаптивність */
+@media (max-width: 600px) {
+  .wrapper {
+    padding: 15px;
+  }
+
+  .quote {
+    font-size: 1rem;
+  }
+
+  .button,
+  .twitter,
+  .facebook,
+  .copy {
+    width: 100%;
+    max-width: 250px;
+    text-align: center;
+  }
+
+  .shareButtons {
+    flex-direction: column;
+    align-items: center;
+  }
+}

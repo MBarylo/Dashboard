@@ -1,0 +1,123 @@
+/* === Контейнер віджета === */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* Темна / світла тема — підхоплюється з body класу */
+:global(body.light) .container {
+  background: #ffffff;
+  color: #222;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+:global(body.dark) .container {
+  background: #1e1e1e;
+  color: #f5f5f5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* === Заголовок === */
+.title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: #ff9800;
+}
+
+/* === Поле введення === */
+.inputGroup {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  justify-content: center;
+}
+
+.input {
+  flex: 1;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  max-width: 150px;
+  font-size: 0.95rem;
+  transition: border 0.3s ease;
+}
+
+.input:focus {
+  border-color: #ff9800;
+  outline: none;
+}
+
+/* === Кнопка пошуку === */
+.button {
+  background: #ff9800;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+
+.button:hover {
+  background: #e68900;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+/* === Інформація про погоду === */
+.card {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.temp {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.description {
+  font-size: 1rem;
+  text-transform: capitalize;
+  color: #888;
+}
+
+.details {
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+  line-height: 1.4;
+}
+
+/* === Адаптивність === */
+@media (max-width: 480px) {
+  .container {
+    padding: 0.8rem 1rem;
+  }
+
+  .title {
+    font-size: 1.1rem;
+  }
+
+  .temp {
+    font-size: 1.6rem;
+  }
+
+  .button,
+  .input {
+    font-size: 0.85rem;
+  }
+}
